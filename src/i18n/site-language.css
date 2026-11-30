@@ -1,0 +1,136 @@
+@font-face {
+  font-family: 'Iron Crest Nastaliq';
+  src: url('/fonts/noto-nastaliq-urdu.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.site-language-dock {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 61px;
+  width: min(1280px, calc(100% - 56px));
+  margin-inline: auto;
+  padding: 7px 0;
+  direction: ltr;
+  pointer-events: none;
+}
+.site-language-dock--hero { margin-bottom: -61px; }
+.site-language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 45px;
+  padding: 4px 12px;
+  border: 1px solid #dfd8c8;
+  border-radius: 25px;
+  background: #fffdf7;
+  color: #28343c;
+  box-shadow: 0 2px 9px #0b151e26;
+  font: 650 13px/1.35 system-ui, sans-serif;
+  text-align: start;
+  pointer-events: auto;
+}
+.site-language-switch[lang='ur'] {
+  font: 500 16px/2.2 'Iron Crest Nastaliq', 'Urdu Typesetting', serif;
+}
+.site-language-switch[lang='ur'] .site-language-switch__label {
+  font-family: 'Iron Crest Nastaliq', 'Urdu Typesetting', serif;
+}
+html[lang='ur'] .site-language-switch[lang='en'] { font-family: system-ui, sans-serif; }
+.site-language-switch:hover { border-color: #b59a57; background: #fff5db; }
+.site-language-switch:focus-visible { outline: 2px solid #8a6304; outline-offset: 2px; }
+.site-language-switch__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #f2e4bd;
+  color: #684d16;
+  font: 650 12px/1 system-ui, sans-serif;
+}
+.site-language-switch[lang='ur'] .site-language-switch__icon {
+  padding-bottom: 4px;
+  font: 600 19px/1 'Iron Crest Nastaliq', 'Urdu Typesetting', serif;
+}
+#root:has([aria-modal='true']) .site-language-dock { visibility: hidden; }
+
+html[lang='ur'] {
+  --font: 'Iron Crest Nastaliq', 'Urdu Typesetting', serif;
+  --display: var(--font);
+}
+html[lang='ur'] body {
+  font-family: var(--font);
+  line-height: 2;
+}
+html[lang='ur'] :is(h1, h2, h3, h4, h5, h6, p, label, .btn, .main-nav a, .header-brands__toggle, .footer-column, .footer-bottom, .equipment-faqs summary, .equipment-faqs__item p, .location-link) {
+  line-height: 1.9;
+  letter-spacing: normal;
+}
+html[lang='ur'] :is(button:not(.site-language-switch), input, select, textarea, .whatsapp-link) {
+  font-family: var(--font);
+}
+html[lang='ur'] :is(.btn, .whatsapp-link, .header-brands__toggle) { padding-block: 5px; }
+html[lang='ur'] :is(button, a, span, p, label, dt, dd, h1, h2, h3, h4) { letter-spacing: normal; }
+html[lang='ur'] :is(input, textarea) { text-align: start; }
+html[lang='ur'] :is(input[type='email'], input[type='tel'], input[name='phone'], a[href^='tel:'], a[href^='mailto:']) { direction: ltr; text-align: start; }
+html[lang='ur'] :is(.logo-lockup, .hero-brand-picker, .brand-logo-track) { direction: ltr; }
+html[lang='ur'] .logo-type strong { font-family: system-ui, sans-serif; }
+html[lang='ur'] .logo-type small { text-align: left; line-height: 1.9; }
+html[lang='ur'] .nav-inner :is(.main-nav, .mobile-menu-button) { margin-left: 0; margin-inline-start: auto; }
+html[lang='ur'] .header-brands__links { left: auto; inset-inline-start: 0; }
+html[lang='ur'] .hero-bg::after {
+  background: linear-gradient(270deg, #13181df7 0%, #13181de0 28%, #13181d63 58%, #13181d12 100%), linear-gradient(0deg, #13181d94, transparent 42%) !important;
+}
+html[lang='ur'] .hero-copy { padding-inline-start: 0; }
+html[lang='ur'] .hero-copy h1 { font-size: clamp(31px, 4.25vw, 54px); }
+html[lang='ur'] .hero-copy p { max-width: 42ch; }
+html[lang='ur'] .hero-machine-caption { right: auto; left: 3%; text-align: left; }
+html[lang='ur'] .directory-search input, html[lang='ur'] .gallery-filters input { line-height: 1.8; }
+html[lang='ur'] .gallery-search-input svg { left: auto; right: 10px; }
+html[lang='ur'] .gallery-filters input { padding-inline: 33px 9px; }
+html[lang='ur'] :is(.brand-showcase__specs dd, .model-detail__panel dd, .catalog-spec-row b) { text-align: end; }
+html[lang='ur'] .brand-showcase__logo { object-position: left; }
+html[lang='ur'] .brand-showcase__product-image {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 11% 100%);
+}
+html[lang='ur'] .brand-showcase--reverse .brand-showcase__product-image {
+  clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
+}
+html[lang='ur'] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left) { scale: -1 1; }
+html[lang='ur'] .whatsapp-link--floating { inset-inline-end: auto; right: max(18px, calc(env(safe-area-inset-right) + 12px)); }
+html[lang='ur'] .site-footer .footer-bottom { padding-inline-end: 0; padding-right: 60px; }
+html[lang='ur'] .site-footer .footer-quote { max-width: 100%; white-space: normal; text-align: start; }
+html[lang='ur'] .site-footer .footer-quote svg { flex: none; }
+html[lang='ur'] .model-detail-hero__inner { text-align: start; }
+html[lang='ur'] .model-detail-hero::after { transform: scaleX(-1); }
+html[lang='ur'] .brand-detail-hero::after { transform: scaleX(-1); }
+html[lang='ur'] .directory-hero-image {
+  background-image: linear-gradient(270deg,#111b24e0,#111b249e 38%,#111b241f 78%), linear-gradient(0deg,#111b2459,transparent 40%), url('/images/brands/brand-directory-hero.webp') !important;
+}
+
+@media (max-width: 900px) {
+  html[lang='ur'] .brand-showcase__product-image,
+  html[lang='ur'] .brand-showcase--reverse .brand-showcase__product-image {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 93%);
+  }
+}
+@media (max-width: 820px) {
+  .site-language-dock { width: min(700px, calc(100% - 36px)); }
+  html[lang='ur'] .header-brands__links { inset-inline-start: auto; }
+}
+@media (max-width: 560px) {
+  .site-language-dock { width: calc(100% - 28px); }
+  .site-language-dock--hero { margin-bottom: 0; width: 100%; padding-inline: 14px; background: #192733; }
+  html[lang='ur'] .whatsapp-link--floating { right: max(12px, env(safe-area-inset-right)); }
+  html[lang='ur'] .hero-bg::after {
+    background: linear-gradient(270deg, #13181deb, #13181da1 60%, #13181d59), linear-gradient(0deg, #13181dbf, transparent 45%) !important;
+  }
+}

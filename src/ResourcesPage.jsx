@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { Header } from './Header.jsx';
 import { Footer } from './Footer.jsx';
+import { searchableText } from './i18n/translate.js';
 import './pages.css';
 
 const resources = [
@@ -32,7 +33,7 @@ export default function ResourcesPage({ embedded = false }) {
     }
   }, [embedded]);
   const filters = ['All', 'Guide', 'Maintenance', 'Catalog', 'Project'];
-  const filtered = useMemo(() => resources.filter(item => (filter === 'All' || item.category === filter) && (!query || `${item.title} ${item.text}`.toLowerCase().includes(query.toLowerCase()))), [filter, query]);
+  const filtered = useMemo(() => resources.filter(item => (filter === 'All' || item.category === filter) && (!query || searchableText(item.title, item.text).includes(query.toLowerCase()))), [filter, query]);
   const Content = embedded ? 'section' : 'main';
 
   return (

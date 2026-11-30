@@ -15,6 +15,7 @@ import SolutionsPage from './SolutionsPage.jsx';
 import ContactUsPage from './ContactUsPage.jsx';
 import PrivacyPolicyPage from './PrivacyPolicyPage.jsx';
 import TermsAndConditionsPage from './TermsAndConditionsPage.jsx';
+import { t } from './i18n/translate.js';
 
 const rawPath = window.location.pathname;
 const path = rawPath.length > 1 && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
@@ -40,9 +41,9 @@ const pageMetadata = {
   '/terms-and-conditions': ['Terms & Conditions | Iron Crest', 'Review the terms for using the Iron Crest website and how they differ from sales and equipment agreements.'],
 };
 
-export default function App() {
+export default function App({ language }) {
   useEffect(() => {
-    const [title, description] = detailMetadata || pageMetadata[path] || (['/service', '/parts'].includes(path) ? pageMetadata['/parts-service'] : ['Page not found | Iron Crest', 'Return to the equipment catalog.']);
+    const [title, description] = (detailMetadata || pageMetadata[path] || (['/service', '/parts'].includes(path) ? pageMetadata['/parts-service'] : ['Page not found | Iron Crest', 'Return to the equipment catalog.'])).map(t);
     document.title = title;
 
     const setMeta = (selector, attribute, value, create) => {
@@ -67,7 +68,7 @@ export default function App() {
 
     const canonicalPath = ({ '/contact': '/contact-us', '/about-us': '/about', '/service': '/parts-service', '/parts': '/parts-service' })[path] || path;
     setMeta('link[rel="canonical"]', 'href', `${window.location.origin}${canonicalPath}`, 'link');
-  }, []);
+  }, [language]);
 
   if (pageBrand) return <BrandDetailPage brand={pageBrand} models={models} />;
   if (pageModel && modelBrand) return <ModelDetailPage model={pageModel} brand={modelBrand} models={models} />;

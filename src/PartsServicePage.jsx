@@ -3,13 +3,14 @@ import {
 } from 'lucide-react';
 import { Header } from './Header.jsx';
 import { Footer } from './Footer.jsx';
+import WhatsAppLink from './WhatsAppLink.jsx';
 import './pages.css';
 
 const launchBenefits = [
-  { icon: <Cog />, title: <>Genuine<br />Spare Parts</> },
-  { icon: <Wrench />, title: <>Expert<br />Service & Repair</> },
-  { icon: <Clock3 />, title: <>Reliable<br />Support</> },
-  { icon: <ShieldCheck />, title: <>Keep Your<br />Machine Running</> },
+  { Icon: Cog, title: 'Genuine', detail: 'Spare Parts' },
+  { Icon: Wrench, title: 'Expert', detail: 'Service & Repair' },
+  { Icon: Clock3, title: 'Reliable', detail: 'Support' },
+  { Icon: ShieldCheck, title: 'Keep Your', detail: 'Machine Running' },
 ];
 
 export default function PartsServicePage() {
@@ -31,10 +32,10 @@ export default function PartsServicePage() {
           <p className="parts-coming-soon-subtitle">A dedicated Parts &amp; Service hub for your excavators.</p>
 
           <div className="parts-coming-soon-benefits">
-            {launchBenefits.map((benefit, index) => (
-              <div className="parts-coming-soon-benefit" key={index}>
-                <div className="parts-coming-soon-benefit-icon">{benefit.icon}</div>
-                <strong>{benefit.title}</strong>
+            {launchBenefits.map(({ Icon, title, detail }) => (
+              <div className="parts-coming-soon-benefit" key={title}>
+                <div className="parts-coming-soon-benefit-icon"><Icon aria-hidden="true" /></div>
+                <strong>{title}<br />{detail}</strong>
               </div>
             ))}
           </div>
@@ -44,6 +45,7 @@ export default function PartsServicePage() {
             <strong>Enquire about parts</strong>
             <ArrowRight aria-hidden="true" />
           </a>
+          <WhatsAppLink message="Hi Iron Crest, I'd like help with excavator parts or service." />
           <p className="parts-coming-soon-note">Include the machine model and part number if available.</p>
         </div>
       </main>

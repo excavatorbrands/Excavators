@@ -4,6 +4,7 @@ import { Footer } from './Footer.jsx';
 import { brandUrl, modelEnquiryUrl, modelPrice } from './catalogLinks.js';
 import CatalogModelTile from './CatalogModelTile.jsx';
 import { ModelFAQs } from './EquipmentFAQs.jsx';
+import WhatsAppLink from './WhatsAppLink.jsx';
 
 const machineClass = (model) => model.type.toLowerCase().split(/\s+/)[0];
 
@@ -65,6 +66,7 @@ export default function ModelDetailPage({ model, brand, models }) {
               <a className="btn btn-primary" href={modelEnquiryUrl(model, 'quote')}>Request a quote <ArrowRight size={17} aria-hidden="true" /></a>
               <a className="model-detail__secondary" href={modelEnquiryUrl(model, 'booking')}>Request booking</a>
               <a className="model-detail__secondary" href={modelEnquiryUrl(model, 'order')}>Enquire about ordering</a>
+              <WhatsAppLink message={`Hi Iron Crest, I'd like to ask about the ${model.brandName} ${model.model}.`} />
             </section>
           </div>
           <ModelFAQs model={model} />

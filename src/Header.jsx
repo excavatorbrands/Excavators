@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { brands } from './data.js';
 import { brandUrl } from './catalogLinks.js';
 import { IronCrestLogo } from './IronCrestLogo.jsx';
+import LanguageSwitch from './i18n/LanguageSwitch.jsx';
 
 export function Header({ onQuote = () => { window.location.href = '/contact'; }, onSearch = () => {}, active = '' }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -131,6 +132,7 @@ export function Header({ onQuote = () => { window.location.href = '/contact'; },
           </div>
         )}
       </header>
+      {!menuOpen && !searchOpen && <LanguageSwitch overHero={active === 'home'} />}
     </>
   );
 }

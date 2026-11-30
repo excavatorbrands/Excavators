@@ -3,6 +3,8 @@ import { brands } from './data.js';
 import { brandUrl } from './catalogLinks.js';
 import { IronCrestLogo } from './IronCrestLogo.jsx';
 import LocationLink from './LocationLink.jsx';
+import { phoneDisplay, phoneHref } from './contactDetails.js';
+import WhatsAppLink from './WhatsAppLink.jsx';
 
 export function Footer({ onQuote = () => { window.location.href = '/contact'; } }) {
   return (
@@ -17,7 +19,14 @@ export function Footer({ onQuote = () => { window.location.href = '/contact'; } 
         <div className="footer-column"><h4>Our Brands</h4>{brands.map((brand) => <a key={brand.id} href={brandUrl(brand)}>{brand.name}</a>)}</div>
         <div className="footer-column"><h4>Support</h4><a href="/excavators#catalog">Product Catalog</a><a href="/parts-service">Service Support</a><a href="/contact-us#resources">FAQs & Guides</a><a href="/contact?type=warranty">Warranty Enquiry</a></div>
         <div className="footer-column"><h4>Legal</h4><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms & Conditions</a></div>
-        <div className="footer-column footer-contact"><h4>Contact Us</h4><a href="tel:+923001234567"><Phone size={14} /> +92 300 1234567</a><a href="mailto:sales@ironcrest.com"><Mail size={14} /> sales@ironcrest.com</a><LocationLink /><button className="btn btn-primary footer-quote" onClick={onQuote}>Talk to our team <ArrowRight size={15} /></button></div>
+        <div className="footer-column footer-contact">
+          <h4>Contact Us</h4>
+          <a href={phoneHref}><Phone size={14} aria-hidden="true" /> {phoneDisplay}</a>
+          <a href="mailto:sales@ironcrest.com"><Mail size={14} aria-hidden="true" /> sales@ironcrest.com</a>
+          <LocationLink />
+          <WhatsAppLink />
+          <button className="btn btn-primary footer-quote" onClick={onQuote}>Talk to our team <ArrowRight size={15} /></button>
+        </div>
       </div>
       <div className="container footer-bottom"><span>© {new Date().getFullYear()} Iron Crest Excavator Solutions. All rights reserved.</span><div><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms & Conditions</a><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Back to top ↑</button></div></div>
     </footer>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, Construction, Wrench } from 'lucide-react';
 import LocationLink from './LocationLink.jsx';
+import WhatsAppLink from './WhatsAppLink.jsx';
 import './home-task-guide.css';
 
 const tasks = [
@@ -103,9 +104,12 @@ export default function HomeTaskGuide({ onRequestCatalog }) {
           <h2 id="task-guide-help-title">Need a hand deciding?</h2>
           <p>Share the job, location and timeline with our team.</p>
         </div>
-        <a className="btn btn-primary" href="/contact-us?type=project#equipment-enquiry">
-          Ask for equipment advice <ArrowRight size={16} aria-hidden="true" />
-        </a>
+        <div className="task-guide-contact-actions">
+          <a className="btn btn-primary" href="/contact-us?type=project#equipment-enquiry">
+            Ask for equipment advice <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <WhatsAppLink />
+        </div>
       </section>
       <LocationLink showMapLabel />
     </div>

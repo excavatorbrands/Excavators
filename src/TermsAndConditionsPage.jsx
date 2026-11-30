@@ -1,6 +1,7 @@
 import { ChevronRight, Scale } from 'lucide-react';
 import { Header } from './Header.jsx';
 import { Footer } from './Footer.jsx';
+import { phoneDisplay } from './contactDetails.js';
 import './legal.css';
 
 const sections = [
@@ -112,7 +113,7 @@ const sections = [
   {
     title: 'Questions About These Terms',
     paragraphs: [
-      'Questions about these Terms may be sent to Iron Crest Excavator Solutions at sales@ironcrest.com or +92 300 1234567. A verified registered entity name and postal address have not yet been provided; add them here if required by applicable law before publication.',
+      `Questions about these Terms may be sent to Iron Crest Excavator Solutions at sales@ironcrest.com or ${phoneDisplay}. A verified registered entity name and postal address have not yet been provided; add them here if required by applicable law before publication.`,
     ],
   },
 ];

@@ -5,6 +5,7 @@ import { Header } from './Header.jsx';
 import { modelPrice, modelUrl } from './catalogLinks.js';
 import { Footer } from './Footer.jsx';
 import { CatalogFAQs } from './EquipmentFAQs.jsx';
+import { searchableText } from './i18n/translate.js';
 import './excavators.css';
 
 const availabilityFilters = ['All', 'Needs confirmation', 'Confirmed available', 'Confirmed unavailable'];
@@ -60,7 +61,7 @@ export default function ExcavatorsPage() {
   const { search, brand, size, availability } = filters;
   const terms = normalizeSearch(search).split(' ').filter(Boolean);
   const filtered = models.filter(model => {
-    const searchable = normalizeSearch(`${model.brandName} ${model.model} ${model.type} ${brandNames[model.brand] || ''}`);
+    const searchable = normalizeSearch(searchableText(model.brandName, model.model, model.type, brandNames[model.brand] || ''));
     return terms.every(term => searchable.includes(term)) &&
       (brand === 'all' || model.brand === brand) &&
       (size === 'All' || model.type.toLowerCase().includes(size.toLowerCase())) &&

@@ -21,6 +21,8 @@ import QuarryPanorama from './QuarryPanorama.jsx';
 import IndustryStudio from './IndustryStudio.jsx';
 import HomeTaskGuide from './HomeTaskGuide.jsx';
 import { submitEnquiry } from './submitEnquiry.js';
+import { phoneDisplay, phoneHref } from './contactDetails.js';
+import { searchableText } from './i18n/translate.js';
 
 import './HomeComparisonDrawer.css';
 
@@ -118,7 +120,7 @@ function QuoteModal({ modal, onClose }) {
       setRequestNotice('Thank you. Your enquiry has been sent to the Iron Crest team.');
     } catch {
       setRequestNotice(
-        'We could not send your enquiry. Your details remain in this form. Please email us or call +92 300 1234567.'
+        `We could not send your enquiry. Your details remain in this form. Please email us or call ${phoneDisplay}.`
       );
     } finally {
       setIsSubmitting(false);
@@ -223,7 +225,7 @@ function QuoteModal({ modal, onClose }) {
                   {' '}Contact us at{' '}
                   <a href="mailto:sales@ironcrest.com">sales@ironcrest.com</a>
                   {' '}or{' '}
-                  <a href="tel:+923001234567">+92 300 1234567</a>.
+                  <a href={phoneHref}>{phoneDisplay}</a>.
                 </>
               )}
             </p>
@@ -298,9 +300,7 @@ function ExcavatorDrawer({
 
       const matchesSearch =
         !query ||
-        `${model.brandName} ${model.model} ${model.type}`
-          .toLowerCase()
-          .includes(query);
+        searchableText(model.brandName, model.model, model.type).includes(query);
 
       return matchesBrand && matchesSearch;
     });
@@ -719,9 +719,7 @@ export default function HomePage() {
 
       const queryMatch =
         !query ||
-        `${model.brandName} ${model.model} ${model.type}`
-          .toLowerCase()
-          .includes(query);
+        searchableText(model.brandName, model.model, model.type).includes(query);
 
       return brandMatch && queryMatch;
     });

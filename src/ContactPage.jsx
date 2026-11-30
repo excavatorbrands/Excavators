@@ -7,6 +7,9 @@ import { Footer } from './Footer.jsx';
 import { enquiryLabels } from './catalogLinks.js';
 import { submitEnquiry } from './submitEnquiry.js';
 import LocationLink from './LocationLink.jsx';
+import { phoneDisplay, phoneHref } from './contactDetails.js';
+import WhatsAppLink from './WhatsAppLink.jsx';
+import { t } from './i18n/translate.js';
 import './pages.css';
 
 export default function ContactPage({ embedded = false }) {
@@ -29,7 +32,7 @@ export default function ContactPage({ embedded = false }) {
       form.reset();
       setSubmissionNotice('Thank you. Your enquiry has been sent to the Iron Crest team.');
     } catch {
-      setSubmissionNotice('We could not send your enquiry. Your details remain in this form. Please email sales@ironcrest.com or call +92 300 1234567.');
+      setSubmissionNotice(`We could not send your enquiry. Your details remain in this form. Please email sales@ironcrest.com or call ${phoneDisplay}.`);
     } finally {
       setIsSubmitting(false);
     }
@@ -76,7 +79,7 @@ export default function ContactPage({ embedded = false }) {
                 </label>
                 <label>
                   Project details
-                  <textarea name="message" required rows="5" defaultValue={interest ? `${interest}: ` : ''} placeholder="Machine, job site and timeline" />
+                  <textarea name="message" required rows="5" defaultValue={interest ? `${t(interest)}: ` : ''} placeholder="Machine, job site and timeline" />
                 </label>
                 <button className="btn btn-primary project-brief__send" type="submit" disabled={isSubmitting}>
                   {isSubmitting ? 'Sending…' : 'Send enquiry'} <Send size={16} aria-hidden="true" />
@@ -93,10 +96,11 @@ export default function ContactPage({ embedded = false }) {
             <aside className="project-brief__panel project-brief__direct" aria-labelledby="project-brief-contact-title">
               <h2 id="project-brief-contact-title">Contact details</h2>
               <dl>
-                <div><dt><Phone size={16} aria-hidden="true" /> Phone</dt><dd><a href="tel:+923001234567">+92 300 1234567</a></dd></div>
+                <div><dt><Phone size={16} aria-hidden="true" /> Phone</dt><dd><a href={phoneHref}>{phoneDisplay}</a></dd></div>
                 <div><dt><Mail size={16} aria-hidden="true" /> Email</dt><dd><a href="mailto:sales@ironcrest.com">sales@ironcrest.com</a></dd></div>
                 <div><dt>Location</dt><dd><LocationLink showMapLabel /></dd></div>
               </dl>
+              <WhatsAppLink />
               <div className="project-brief__catalog">
                 <h3>Still narrowing your shortlist?</h3>
                 <p>Browse manufacturers and compare machine classes before sending your project brief.</p>

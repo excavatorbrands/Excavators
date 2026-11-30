@@ -10,6 +10,7 @@ import './brands.css';
 import { Header } from './Header.jsx';
 import { brandUrl, modelPrice, modelUrl } from './catalogLinks.js';
 import { Footer } from './Footer.jsx';
+import { searchableText } from './i18n/translate.js';
 
 const sizeFilters = ['All', 'Mini', 'Medium', 'Large', 'Mining'];
 
@@ -113,7 +114,10 @@ function FeaturedBrand({ brand, model }) {
 
 function BrandModelRail({ brand, brandModels }) {
   const railRef = useRef(null);
-  const scrollRail = (direction) => railRef.current?.scrollBy({ left: direction * 620, behavior: 'smooth' });
+  const scrollRail = (direction) => {
+    const distance = document.documentElement.dir === 'rtl' ? -620 : 620;
+    railRef.current?.scrollBy({ left: direction * distance, behavior: 'smooth' });
+  };
 
   return (
     <section className="directory-brand-model-row" aria-label={`${brand.name} excavator models`}>
@@ -212,14 +216,14 @@ export default function BrandsPage() {
   });
   const searchTerm = search.trim().toLowerCase();
   const filteredBrands = useMemo(() => brands.filter((brand) => {
-    const brandMatches = `${brand.name} ${brand.sub}`.toLowerCase().includes(searchTerm);
-    const modelMatches = models.some((model) => model.brand === brand.id && `${model.model} ${model.brandName}`.toLowerCase().includes(searchTerm));
+    const brandMatches = searchableText(brand.name, brand.sub).includes(searchTerm);
+    const modelMatches = models.some((model) => model.brand === brand.id && searchableText(model.model, model.brandName).includes(searchTerm));
     return !searchTerm || brandMatches || modelMatches;
   }), [searchTerm]);
 
   const filteredModels = useMemo(() => models.filter((model) => {
     const sizeMatches = selectedSize === 'All' || model.type.toLowerCase().includes(selectedSize.toLowerCase());
-    const textMatches = !searchTerm || `${model.brandName} ${model.model} ${model.type}`.toLowerCase().includes(searchTerm);
+    const textMatches = !searchTerm || searchableText(model.brandName, model.model, model.type).includes(searchTerm);
     return sizeMatches && textMatches;
   }), [selectedSize, searchTerm]);
 

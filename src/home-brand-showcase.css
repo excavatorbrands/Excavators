@@ -153,11 +153,15 @@
 .brand-showcase-more:hover { background: #263845; }
 .brand-showcase-more[aria-expanded='true'] svg { transform: rotate(-90deg); }
 
+@media (min-width: 901px) {
+  .brand-showcase { min-height: clamp(370px, 31.5vw, 420px); }
+}
+
 @media (min-width: 901px) and (max-height: 780px) {
-  .brand-showcase__body { padding: 16px 18px; }
+  .brand-showcase__body { padding: 20px 18px; }
   .brand-showcase__body h4 { font-size: clamp(28px, 3vw, 38px); }
-  .brand-showcase__specs { margin: 10px 0; }
-  .brand-showcase__specs > div { padding-block: 4px; }
+  .brand-showcase__specs { margin: 12px 0; }
+  .brand-showcase__specs > div { padding-block: 6px; }
 }
 
 @media (max-width: 900px) {

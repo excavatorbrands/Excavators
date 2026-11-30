@@ -1,6 +1,7 @@
 import { ChevronRight, ShieldCheck } from 'lucide-react';
 import { Header } from './Header.jsx';
 import { Footer } from './Footer.jsx';
+import { phoneDisplay } from './contactDetails.js';
 import './legal.css';
 
 const sections = [
@@ -105,7 +106,7 @@ const sections = [
   {
     title: 'Privacy Enquiries',
     paragraphs: [
-      'For privacy questions or requests, contact Iron Crest Excavator Solutions at sales@ironcrest.com or +92 300 1234567. A verified postal address and any formal privacy contact details have not yet been provided; add them here if required by applicable law before publication.',
+      `For privacy questions or requests, contact Iron Crest Excavator Solutions at sales@ironcrest.com or ${phoneDisplay}. A verified postal address and any formal privacy contact details have not yet been provided; add them here if required by applicable law before publication.`,
     ],
   },
 ];

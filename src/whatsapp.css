@@ -1,0 +1,57 @@
+.whatsapp-link,
+.site-footer .footer-column a.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #087148;
+  border-radius: 6px;
+  background: #087148;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+}
+.whatsapp-link:hover,
+.site-footer .footer-column a.whatsapp-link:hover {
+  border-color: #095c3d;
+  background: #095c3d;
+}
+.whatsapp-link:focus-visible { outline: 2px solid #087148; outline-offset: 3px; }
+.whatsapp-link img { display: block; flex: none; }
+.whatsapp-link--floating {
+  position: fixed;
+  z-index: 55;
+  inset-inline-end: max(18px, calc(env(safe-area-inset-right) + 12px));
+  inset-block-end: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px #10271d38;
+}
+.whatsapp-link--floating img { width: 26px; height: 26px; }
+#root:has([aria-modal='true']:not([hidden])) > .whatsapp-link--floating,
+#root:has(.main-nav.nav-open) > .whatsapp-link--floating { display: none; }
+.project-brief__direct > .whatsapp-link { margin-top: 16px; }
+.site-footer .footer-column a.whatsapp-link { margin-block: 4px; }
+.parts-coming-soon-content > .whatsapp-link { margin-top: 14px; }
+.task-guide-contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.task-guide-contact-actions .whatsapp-link { align-self: center; }
+.site-footer .footer-bottom { padding-inline-end: 60px; }
+
+@media (max-width: 560px) {
+  .whatsapp-link--floating {
+    inset-inline-end: max(12px, env(safe-area-inset-right));
+    inset-block-end: max(12px, env(safe-area-inset-bottom));
+    width: 49px;
+    height: 49px;
+  }
+}
