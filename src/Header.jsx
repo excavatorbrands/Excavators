@@ -15,8 +15,17 @@ export function Header({ onQuote = () => { window.location.href = '/contact'; },
   const [searchText, setSearchText] = useState('');
   useEffect(() => () => window.clearTimeout(brandCloseTimer.current), []);
 
+  useEffect(() => {
+    const desktop = window.matchMedia('(width > 980px)');
+    const closeMobileMenu = (event) => {
+      if (event.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeMobileMenu);
+    return () => desktop.removeEventListener('change', closeMobileMenu);
+  }, []);
+
   function handleBrandPointerEnter(event) {
-    if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 821px) and (any-hover: hover)').matches) return;
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(width > 980px) and (any-hover: hover)').matches) return;
     window.clearTimeout(brandCloseTimer.current);
     setBrandsOpen(true);
   }

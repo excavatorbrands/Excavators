@@ -1,0 +1,36 @@
+ index.html                              |   2 [32m+[m[31m-[m
+ public/fonts/OFL-Noto-Nastaliq-Urdu.txt |  93 [32m+++++[m
+ public/fonts/noto-nastaliq-urdu.ttf     | Bin [31m0[m -> [32m690304[m bytes
+ public/images/iron-crest-mark.webp      | Bin [31m0[m -> [32m41848[m bytes
+ public/images/whatsapp.svg              |  26 [32m++[m
+ public/iron-crest-icon.png              | Bin [31m0[m -> [32m11160[m bytes
+ src/App.jsx                             |   7 [32m+[m[31m-[m
+ src/BrandsPage.jsx                      |  12 [32m+[m[31m-[m
+ src/ContactPage.jsx                     |  10 [32m+[m[31m-[m
+ src/ExcavatorsPage.jsx                  |   3 [32m+[m[31m-[m
+ src/Footer.jsx                          |  11 [32m+[m[31m-[m
+ src/Header.jsx                          |   2 [32m+[m
+ src/Home.jsx                            |  14 [32m+[m[31m-[m
+ src/HomeTaskGuide.jsx                   |  10 [32m+[m[31m-[m
+ src/IronCrestLogo.jsx                   |   9 [32m+[m[31m-[m
+ src/ModelDetailPage.jsx                 |   2 [32m+[m
+ src/PartsServicePage.jsx                |  18 [32m+[m[31m-[m
+ src/PrivacyPolicyPage.jsx               |   3 [32m+[m[31m-[m
+ src/ResourcesPage.jsx                   |   3 [32m+[m[31m-[m
+ src/TermsAndConditionsPage.jsx          |   3 [32m+[m[31m-[m
+ src/WhatsAppLink.jsx                    |  18 [32m+[m
+ src/contactDetails.js                   |   8 [32m+[m
+ src/home-brand-showcase.css             |  10 [32m+[m[31m-[m
+ src/i18n/LanguageSwitch.jsx             |  19 [32m+[m
+ src/i18n/elementProps.js                |  51 [32m+++[m
+ src/i18n/jsx-dev-runtime.js             |   5 [32m+[m
+ src/i18n/jsx-runtime.js                 |   6 [32m+[m
+ src/i18n/language.js                    |  36 [32m++[m
+ src/i18n/site-language.css              | 136 [32m++++++[m
+ src/i18n/translate.js                   |  61 [32m+++[m
+ src/i18n/ur.json                        | 712 [32m++++++++++++++++++++++++++++++++[m
+ src/iron-crest-logo.css                 |  19 [32m+[m
+ src/main.jsx                            |  15 [32m+[m[31m-[m
+ src/whatsapp.css                        |  57 [32m+++[m
+ vite.config.js                          |   4 [32m+[m
+ 35 files changed, 1340 insertions(+), 45 deletions(-)
