@@ -84,7 +84,7 @@ export default function ContactPage({ embedded = false }) {
                 <button className="btn btn-primary project-brief__send" type="submit" disabled={isSubmitting}>
                   {isSubmitting ? 'Sending…' : 'Send enquiry'} <Send size={16} aria-hidden="true" />
                 </button>
-                <small>Your enquiry goes to the Iron Crest team.</small>
+                <small>We send your enquiry to the Iron Crest team by email.</small>
                 {submissionNotice && (
                   <p className={`project-brief__notice${submissionNotice.startsWith('Thank you') ? ' is-success' : ''}`} role={submissionNotice.startsWith('Thank you') ? 'status' : 'alert'}>
                     {submissionNotice}

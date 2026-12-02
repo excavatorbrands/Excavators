@@ -203,6 +203,7 @@
   "Machine, job site and timeline": "مشین، کام کی جگہ اور متوقع مدت",
   "Sending…": "بھیجا جا رہا ہے…",
   "Send enquiry": "انکوائری بھیجیں",
+  "We send your enquiry to the Iron Crest team by email.": "آپ کی انکوائری آئرن کریسٹ کی ٹیم کو ای میل کے ذریعے بھیجی جائے گی۔",
   "Thank you": "شکریہ",
   "Contact details": "رابطے کی تفصیلات",
   "Location": "مقام",
@@ -327,6 +328,7 @@
   "Add a note about the information you need (optional).": "مطلوبہ معلومات کی وضاحت کریں (اختیاری)۔",
   "Tell us about your project, location and expected timeline.": "اپنے منصوبے، مقام اور متوقع مدت کے بارے میں بتائیں۔",
   "Sending...": "بھیجا جا رہا ہے…",
+  "Your enquiry will be sent to Iron Crest by email. Please do not include sensitive personal information.": "آپ کی انکوائری آئرن کریسٹ کو ای میل کے ذریعے بھیجی جائے گی۔ براہ کرم حساس ذاتی معلومات شامل نہ کریں۔",
   "Contact us at": "ہم سے رابطہ کریں",
   "or": "یا",
   "Close panel": "پینل بند کریں",
@@ -529,6 +531,7 @@
   "No specific analytics provider or service is established as being in use by this website. If analytics tools are enabled in the future, this policy and any required consent controls should be updated to identify the provider and information processed.": "اس ویب سائٹ کے لیے کسی مخصوص تجزیاتی سروس یا فراہم کنندہ کا استعمال طے شدہ نہیں ہے۔ مستقبل میں ایسے ٹولز فعال ہونے پر فراہم کنندہ اور استعمال ہونے والی معلومات کی نشاندہی کے لیے پالیسی اور ضروری رضامندی کے اختیارات کو تازہ کیا جانا چاہیے۔",
   "Sharing of Information": "معلومات کا اشتراک",
   "This website currently requests font styles and files from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). When your browser loads these resources, Google receives the request and may process standard connection information, such as your IP address and browser details, under its own privacy terms.": "یہ ویب سائٹ اس وقت Google Fonts (fonts.googleapis.com اور fonts.gstatic.com) سے فونٹ اسٹائل اور فائلیں مانگتی ہے۔ آپ کے براؤزر کے یہ وسائل لوڈ کرنے پر گوگل کو درخواست ملتی ہے اور وہ اپنی رازداری کی شرائط کے تحت آئی پی ایڈریس اور براؤزر کی تفصیلات جیسی عام کنکشن معلومات استعمال کر سکتا ہے۔",
+  "When the contact or quote form service is enabled, form details are processed by the website hosting provider, Vercel, and transmitted through Resend to the configured Iron Crest email recipient. Those providers may process information under their own privacy terms and in locations outside your country. Do not include sensitive personal information in an enquiry.": "رابطے یا قیمت کی درخواست کا فارم فعال ہونے پر اس کی معلومات ہوسٹنگ فراہم کنندہ Vercel سنبھالتا ہے اور Resend کے ذریعے آئرن کریسٹ کے مقررہ ای میل پتے پر بھیجتا ہے۔ یہ ادارے اپنی رازداری کی شرائط کے تحت اور آپ کے ملک سے باہر بھی یہ معلومات استعمال کر سکتے ہیں۔ انکوائری میں حساس ذاتی معلومات شامل نہ کریں۔",
   "We do not sell personal information. Information may be made available to service providers involved in hosting, maintaining or securing the website, where such access is necessary for their work and permitted by applicable law. We may also disclose information when required by law, to protect rights and safety, or in connection with a business transfer, subject to applicable requirements.": "ہم ذاتی معلومات فروخت نہیں کرتے۔ ویب سائٹ کی ہوسٹنگ، دیکھ بھال یا حفاظت میں شامل فراہم کنندگان کو کام کے لیے ضروری اور قابلِ اطلاق قانون کے مطابق معلومات تک رسائی دی جا سکتی ہے۔ قانون کے تقاضے، حقوق یا حفاظت کے تحفظ، یا کاروبار کی منتقلی کے سلسلے میں بھی متعلقہ قواعد کے مطابق معلومات ظاہر کی جا سکتی ہیں۔",
   "The providers, locations and arrangements depend on the services actually engaged by Iron Crest. This policy does not assert that any particular third-party service or data-sharing partner is used.": "فراہم کنندگان، مقامات اور انتظامات کا انحصار آئرن کریسٹ کی حاصل کردہ خدمات پر ہے۔ یہ پالیسی کسی مخصوص تیسرے فریق یا معلومات کے شراکت دار کے استعمال کا دعویٰ نہیں کرتی۔",
   "Data Security": "معلومات کی حفاظت",
@@ -705,8 +708,5 @@
   "Mini crawler.": "چھوٹا زنجیری ایکسکیویٹر۔",
   "Explore the collection.": "رہنمائی کا مجموعہ دیکھیں۔",
   "Before you enquire.": "انکوائری سے پہلے۔",
-  "©": "©",
-  "Your enquiry goes to the Iron Crest team.": "آپ کی انکوائری آئرن کریسٹ کی ٹیم کو بھیجی جائے گی۔",
-  "Your enquiry goes to the Iron Crest team. Please do not include sensitive personal information.": "آپ کی انکوائری آئرن کریسٹ کی ٹیم کو بھیجی جائے گی۔ براہ کرم حساس ذاتی معلومات شامل نہ کریں۔",
-  "When the contact or quote form is enabled, Vercel processes the submission. Where configured, the form details are saved in a private Google Sheet used by Iron Crest and may also be sent through Resend to the configured Iron Crest email recipient. These providers may process information under their own privacy terms and outside your country. Please avoid sending sensitive personal information.": "رابطے یا قیمت کی درخواست کا فارم فعال ہونے پر ورسل اسے وصول کرتا ہے۔ ترتیب کے مطابق فارم کی تفصیلات آئرن کریسٹ کے استعمال کی نجی گوگل شیٹ میں محفوظ کی جاتی ہیں اور ری سینڈ کے ذریعے آئرن کریسٹ کے مقررہ ای میل پتے پر بھی بھیجی جا سکتی ہیں۔ یہ خدمات اپنی رازداری کی شرائط کے تحت اور آپ کے ملک سے باہر بھی معلومات استعمال کر سکتی ہیں۔ براہ کرم حساس ذاتی معلومات بھیجنے سے گریز کریں۔"
+  "©": "©"
 }

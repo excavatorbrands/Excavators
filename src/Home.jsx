@@ -208,7 +208,7 @@ function QuoteModal({ modal, onClose }) {
           </button>
 
           <small className="form-note">
-            Your enquiry goes to the Iron Crest team. Please do not include sensitive personal information.
+            Your enquiry will be sent to Iron Crest by email. Please do not include sensitive personal information.
           </small>
 
           {requestNotice && (
