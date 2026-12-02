@@ -1,3 +1,6 @@
+import { randomUUID } from 'node:crypto';
+import { appendEnquiryToSheet } from '../server/googleSheets.js';
+
 const ALLOWED_TYPES = new Set([
   'equipment',
   'parts',
@@ -100,9 +103,28 @@ export default async function handler(req, res) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
   const to = process.env.ENQUIRY_TO_EMAIL || 'sales@ironcrest.com';
-  if (!apiKey || !from || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
+  const emailConfigured = Boolean(apiKey && from && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to));
+  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim();
+  const credentialsJson = process.env.GOOGLE_SHEETS_CREDENTIALS?.trim();
+  const tab = process.env.GOOGLE_SHEETS_TAB?.trim() || 'Enquiries';
+  const sheetsConfigured = Boolean(spreadsheetId && credentialsJson);
+  if (Boolean(spreadsheetId) !== Boolean(credentialsJson) || (!sheetsConfigured && !emailConfigured)) {
     return respond(res, 503, 'The enquiry service is not configured yet.');
   }
+
+  const id = randomUUID();
+  if (sheetsConfigured) {
+    try {
+      await appendEnquiryToSheet({ spreadsheetId, credentialsJson, tab }, {
+        id, receivedAt: new Date().toISOString(), name, company, email, phone, type, interest, message,
+      });
+    } catch {
+      console.error('Google Sheets could not confirm an enquiry append.', { id });
+      return respond(res, 502, 'We could not save your enquiry. Please try again or email us directly.');
+    }
+  }
+
+  if (!emailConfigured) return respond(res, 200, 'Your enquiry was sent.');
 
   const text = [
     'Website enquiry',
@@ -113,6 +135,7 @@ export default async function handler(req, res) {
     `Phone: ${phone}`,
     `Enquiry type: ${type}`,
     `Interest: ${interest || 'Not provided'}`,
+    `Reference: ${id}`,
     '',
     'Project details:',
     message || 'Not provided',
@@ -125,6 +148,7 @@ export default async function handler(req, res) {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
+        'Idempotency-Key': `iron-crest-enquiry/${id}`,
       },
       body: JSON.stringify({
         from,
@@ -133,14 +157,16 @@ export default async function handler(req, res) {
         subject: `Website enquiry: ${type} - ${name}`,
         text,
       }),
+      signal: AbortSignal.timeout(5000),
     });
-  } catch (error) {
-    console.error('Email provider request failed:', error);
-    return respond(res, 502, 'We could not deliver your enquiry. Please try again or email us directly.');
+  } catch {
+    console.error('Email provider request failed.', { id });
   }
 
-  if (!providerResponse.ok) {
-    console.error('Email provider rejected an enquiry with status:', providerResponse.status);
+  if (providerResponse && !providerResponse.ok) {
+    console.error('Email provider rejected an enquiry.', { id, status: providerResponse.status });
+  }
+  if (!sheetsConfigured && !providerResponse?.ok) {
     return respond(res, 502, 'We could not deliver your enquiry. Please try again or email us directly.');
   }
 
